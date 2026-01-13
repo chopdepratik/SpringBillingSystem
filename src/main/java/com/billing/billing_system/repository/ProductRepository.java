@@ -5,16 +5,33 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import org.springframework.jdbc.core.JdbcTemplate;
 @Repository
 public class ProductRepository {
     public List<Product> productData = new ArrayList<>() ;
+    private final JdbcTemplate jdbcTemplate;
 
-    public void addProduct(Product product){
+    public ProductRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
-        Product p = new Product(product.getName(),product.getPrice(),product.getGstPercentage(),product.getStockQuantity());
-        productData.add(p);
+//    public void addProduct(Product product){
+//
+//        Product p = new Product(product.getName(),product.getPrice(),product.getGstPercentage(),product.getStockQuantity());
+//
+//        productData.add(p);
+//
+//    }
 
+    public void addProduct(Product product) {
+        String sql = "INSERT INTO product (name, price, gst_percentage, stock_quantity) VALUES (?, ?, ?, ?)";
+
+        jdbcTemplate.update(sql,
+                product.getName(),
+                product.getPrice(),
+                product.getGstPercentage(),
+                product.getStockQuantity()
+        );
     }
 
     public List<Product> getAllProduct(){
@@ -47,7 +64,6 @@ public class ProductRepository {
     public Product getProductById(String id){
         for(int i=0;i<productData.size();i++){
             if(productData.get(i).getId().equals(id)){
-
                 return  productData.get(i);
             }
         }
