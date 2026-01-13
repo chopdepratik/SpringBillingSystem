@@ -1,27 +1,41 @@
 package com.billing.billing_system.model;
 
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 public class Invoice {
     private String invoiceId;
     private Date invoiceDate;
     private Customer customer;
+    private List<InvoiceItem> items;   // 👈 ADD THIS
     private double totalAmount;
     private double totalTax;
     private float discount;
     private double finalAmount;
 
-    public Invoice(Date invoiceDate, Customer customer, double totalAmount, double totalTax, float discount, double finalAmount) {
+    public Invoice(Date invoiceDate, Customer customer,
+                   List<InvoiceItem> items,
+                   double totalAmount, double totalTax,
+                   float discount, double finalAmount) {
+
         this.invoiceId = UUID.randomUUID().toString();
         this.invoiceDate = invoiceDate;
         this.customer = customer;
+        this.items = items;
         this.totalAmount = totalAmount;
         this.totalTax = totalTax;
         this.discount = discount;
         this.finalAmount = finalAmount;
     }
 
+    public List<InvoiceItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<InvoiceItem> items) {
+        this.items = items;
+    }
     public String getInvoiceId() {
         return invoiceId;
     }

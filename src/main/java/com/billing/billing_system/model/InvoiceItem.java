@@ -3,20 +3,33 @@ package com.billing.billing_system.model;
 import java.util.UUID;
 
 public class InvoiceItem {
+
     private String id;
+    private Invoice invoice;   // 👈 ADD THIS
     private Product product;
     private int quantity;
     private double price;
     private float taxAmount;
     private double total;
 
-    public InvoiceItem( Product product, int quantity, double price, float taxAmount, double total) {
+    public InvoiceItem(Invoice invoice, Product product, int quantity,
+                       double price, float taxAmount, double total) {
+
         this.id = UUID.randomUUID().toString();
+        this.invoice = invoice;
         this.product = product;
         this.quantity = quantity;
         this.price = price;
         this.taxAmount = taxAmount;
         this.total = total;
+    }
+
+    public Invoice getInvoice() {
+        return invoice;
+    }
+
+    public void setInvoice(Invoice invoice) {
+        this.invoice = invoice;
     }
 
     public String getId() {

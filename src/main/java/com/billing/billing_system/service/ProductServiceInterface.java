@@ -8,7 +8,7 @@ public interface ProductServiceInterface {
     abstract boolean addProduct(Product product);
     abstract Product updateById(String id, Product product);
     abstract List<Product> getAllProduct();
-    abstract Product addProduct(String id);
-    abstract  boolean deleteProduct(String id);
+
+    abstract  boolean deleteById(String id);
 
 }

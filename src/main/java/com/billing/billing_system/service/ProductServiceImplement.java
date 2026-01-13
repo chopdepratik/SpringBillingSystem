@@ -52,14 +52,12 @@ public class ProductServiceImplement implements ProductServiceInterface {
         return productRepository.getAllProduct();
     }
 
-    @Override
-    public Product addProduct(String id) {
-        return null;
-    }
+
 
     @Override
-    public boolean deleteProduct(String id) {
-        return false;
+    public boolean deleteById(String id) {
+
+        return productRepository.deleteById(id);
     }
 
 

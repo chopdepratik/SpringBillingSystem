@@ -34,5 +34,25 @@ public class ProductRepository {
          return null;
     }
 
+    public boolean deleteById(String id){
+        for(int i=0;i<productData.size();i++){
+            if(productData.get(i).getId().equals(id)){
+                 productData.remove(i);
+                return  true;
+            }
+        }
+        return false;
+    }
+
+    public Product getProductById(String id){
+        for(int i=0;i<productData.size();i++){
+            if(productData.get(i).getId().equals(id)){
+
+                return  productData.get(i);
+            }
+        }
+        return null;
+    }
+
 
 }

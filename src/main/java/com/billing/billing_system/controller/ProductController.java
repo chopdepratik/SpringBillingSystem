@@ -2,7 +2,7 @@ package com.billing.billing_system.controller;
 
 import com.billing.billing_system.model.Product;
 import com.billing.billing_system.service.ProductServiceImplement;
-import org.springframework.stereotype.Controller;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,6 +38,16 @@ public class ProductController {
         System.out.println("product from controller"+ product);
         try{
             return  productServiceImplement.updateById(id,product);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @DeleteMapping("/delete-by-id/{id}")
+    public boolean deleteById(@PathVariable String id){
+
+        try{
+            return  productServiceImplement.deleteById(id);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
