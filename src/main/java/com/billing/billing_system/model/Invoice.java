@@ -5,10 +5,11 @@ import java.util.List;
 import java.util.UUID;
 
 public class Invoice {
+
     private String invoiceId;
     private Date invoiceDate;
     private Customer customer;
-    private List<InvoiceItem> items;   // 👈 ADD THIS
+    private List<InvoiceItem> items;
     private double totalAmount;
     private double totalTax;
     private float discount;
@@ -29,35 +30,24 @@ public class Invoice {
         this.finalAmount = finalAmount;
     }
 
-    public List<InvoiceItem> getItems() {
-        return items;
-    }
-
-    public void setItems(List<InvoiceItem> items) {
-        this.items = items;
-    }
     public String getInvoiceId() {
         return invoiceId;
-    }
-
-    public void setInvoiceId(String invoiceId) {
-        this.invoiceId = invoiceId;
     }
 
     public Date getInvoiceDate() {
         return invoiceDate;
     }
 
-    public void setInvoiceDate(Date invoiceDate) {
-        this.invoiceDate = invoiceDate;
-    }
-
     public Customer getCustomer() {
         return customer;
     }
 
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
+    public List<InvoiceItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<InvoiceItem> items) {
+        this.items = items;
     }
 
     public double getTotalAmount() {
@@ -80,28 +70,11 @@ public class Invoice {
         return discount;
     }
 
-    public void setDiscount(float discount) {
-        this.discount = discount;
-    }
-
     public double getFinalAmount() {
         return finalAmount;
     }
 
     public void setFinalAmount(double finalAmount) {
         this.finalAmount = finalAmount;
-    }
-
-    @Override
-    public String toString() {
-        return "Invoice{" +
-                "invoiceId='" + invoiceId + '\'' +
-                ", invoiceDate=" + invoiceDate +
-                ", customer=" + customer +
-                ", totalAmount=" + totalAmount +
-                ", totalTax=" + totalTax +
-                ", discount=" + discount +
-                ", finalAmount=" + finalAmount +
-                '}';
     }
 }
